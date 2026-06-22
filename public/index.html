@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Axionnest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet">
+  </head>
+
+  <body>
+    <div class="orbs" aria-hidden="true">
+      <div class="orb a"></div>
+      <div class="orb b"></div>
+    </div>
+
+    <div id="root"></div>
+
+    <script>
+    (function(){
+      const root = document.documentElement;
+
+      const setVars = (o) =>
+        Object.entries(o).forEach(([k, v]) =>
+          root.style.setProperty(k, v)
+        );
+
+      function palette(h) {
+        return {
+          "--bg0": `hsl(${h} 90% 100%)`,
+          "--bg1": `hsl(${h} 90% 90%)`,
+          "--bg2": `hsl(${h} 90% 84%)`,
+          "--bg3": `hsl(${h} 90% 78%)`,
+          "--bg4": `hsl(${h} 90% 72%)`,
+          "--halo-a": `hsla(${h} 85% 55% / .18)`,
+          "--halo-b": `hsla(${h} 85% 55% / .10)`
+        };
+      }
+
+      const hues = [205, 200, 208, 198];
+      let idx = 0;
+      setVars(palette(hues[idx]));
+
+      setInterval(() => {
+        idx = (idx + 1) % hues.length;
+        setVars(palette(hues[idx]));
+      }, 15000);
+
+      const orbs = document.querySelectorAll(".orb");
+
+      document.addEventListener(
+        "pointermove",
+        (e) => {
+          const { innerWidth: w, innerHeight: h } = window;
+          const x = (e.clientX - w / 2) / (w / 2);
+          const y = (e.clientY - h / 2) / (h / 2);
+
+          orbs.forEach((el, i) => {
+            const k = (i ? 1 : -1) * 10;
+            el.style.transform = `translate(${x * k}px, ${y * k}px)`;
+          });
+        },
+        { passive: true }
+      );
+    })();
+  </script>
+  </body>
+</html>

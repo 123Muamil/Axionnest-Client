@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html{
+    overflow-x: hidden;
+}
+
+/* 1px scrollbar */
+.scrollbar-thin-1 {
+  scrollbar-width: thin;            /* Firefox */
+}
+
+.scrollbar-thin-1::-webkit-scrollbar {
+  width: 1px;                       /* Chrome, Edge, Safari */
+}
+
+.scrollbar-thin-1::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+}
+
+.scrollbar-thin-1::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* Hide scrollbar but keep scroll */
+.scrollbar-hidden {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE & Edge */
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari */
+}
+
+
+.backimg  {
+  position: relative;
+  max-width: 100% !important;
+  background-image: url('./assets/backgroundvector.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Overlay */
+.backimg {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0000002b;
+  pointer-events: none;
+}
+
+.ql-container {
+  border: 1px solid #ccc;
+  border-radius: 30px;
+}
+
+.ql-editor {
+  border: none;
+}
+
+
+.iframe-scroll {
+
+  scrollbar-width: none;
+}
+.iframe-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+
+
